@@ -1,0 +1,50 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "suites": {
+    "nominal": {
+      "degrade": 0.0,
+      "mota": 0.4727,
+      "motp_m": 0.2312,
+      "id_switches": 107.0,
+      "misses": 1685.0,
+      "false_positives": 509.0,
+      "gt_objects": 4364.0,
+      "fusion_error_median_m": 0.2274,
+      "fusion_error_p90_m": 4.4652,
+      "fusion_rate": 0.9201
+    },
+    "degraded": {
+      "degrade": 0.6,
+      "mota": 0.3513,
+      "motp_m": 0.2262,
+      "id_switches": 117.0,
+      "misses": 2413.0,
+      "false_positives": 301.0,
+      "gt_objects": 4364.0,
+      "fusion_error_median_m": 0.2264,
+      "fusion_error_p90_m": 3.8492,
+      "fusion_rate": 0.9187
+    }
+  },
+  "confidence_hist": [
+    0.0,
+    0.0,
+    0.0,
+    0.022222,
+    0.037363,
+    0.153602,
+    0.367277,
+    0.327228,
+    0.085226,
+    0.007082
+  ]
+}
