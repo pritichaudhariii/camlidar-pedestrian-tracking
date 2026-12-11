@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel", "pybind11>=2.12"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "camlidar"
+version = "0.1.0"
+description = "Camera-lidar pedestrian tracking: frustum depth-cluster fusion, a C++ Kalman tracker with Hungarian association, an ONNX person detector, a replay regression gate and Prometheus drift telemetry."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Priti Chaudhari" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "prometheus_client>=0.20"]
+
+[project.optional-dependencies]
+onnx = ["onnxruntime>=1.18", "opencv-python-headless>=4.9"]
+export = ["ultralytics>=8.2", "onnx>=1.16"]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+camlidar = "camlidar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+camlidar = ["py.typed", "_tracker.pyi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Pinned on purpose: an unpinned rule set changes with every ruff release and breaks CI.
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/camlidar"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "cv2.*", "onnxruntime.*", "prometheus_client.*", "ultralytics.*"]
+ignore_missing_imports = true

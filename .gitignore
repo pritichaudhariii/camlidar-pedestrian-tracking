@@ -1,0 +1,13 @@
+.venv/
+build/
+dist/
+*.so
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+models/*.onnx
+models/*.pt
+models/*.engine
+assets/
