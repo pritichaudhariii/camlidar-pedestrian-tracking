@@ -35,3 +35,6 @@ drift:
 
 sweep:
 	$(PY) scripts/sweep.py
+
+figures:
+	.venv/bin/python scripts/make_figures.py
