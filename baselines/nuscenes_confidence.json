@@ -1,0 +1,17 @@
+{
+  "source": "fine-tuned detector, CAM_FRONT keyframes of nuScenes mini_train",
+  "images": 323,
+  "detections": 289,
+  "confidence_hist": [
+    0.0,
+    0.0,
+    0.065744,
+    0.124567,
+    0.117647,
+    0.16955,
+    0.221453,
+    0.138408,
+    0.093426,
+    0.069204
+  ]
+}

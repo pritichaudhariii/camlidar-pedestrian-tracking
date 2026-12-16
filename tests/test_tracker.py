@@ -116,3 +116,11 @@ def test_cpp_matches_python_reference(seed: int) -> None:
         if len(a):
             a, b = a[np.argsort(a[:, 0])], b[np.argsort(b[:, 0])]
             np.testing.assert_allclose(a, b, atol=1e-6)
+
+
+def test_update_uses_the_time_step_it_is_given() -> None:
+    trk = BevTracker(0.1, min_hits=1)
+    for k in range(20):
+        trk.update(np.array([[1.0 * 0.5 * k, 0.0]]), dt=0.5)  # 1 m/s sampled every 0.5 s
+    ((_, _, _, vx, _),) = trk.update(np.array([[10.0, 0.0]]), dt=0.5)
+    assert vx == pytest.approx(1.0, abs=0.05)

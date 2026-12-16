@@ -17,7 +17,7 @@ not from experience with this repo on a device. Expect to adjust them.
    `trtexec` also reports GPU latency; that, not the CPU numbers in this repo, would be the first
    figure worth quoting. Engines are tied to the GPU and TensorRT version they were built on, so build
    on the device.
-3. Replace `OnnxPersonDetector`'s session with a TensorRT runtime (or use ONNX Runtime's TensorRT
+3. Replace the ONNX Runtime session in `ros2/camlidar_ros/src/detector_component.cpp` with a TensorRT runtime (or use ONNX Runtime's TensorRT
    execution provider). `letterbox` and `decode` are framework-independent and unit-tested; only the
    `session.run` line changes.
 4. Accuracy: compare FP16 detections with the FP32 ONNX output on a validation set before trusting the
@@ -31,7 +31,7 @@ not from experience with this repo on a device. Expect to adjust them.
 
 ## What would need building that does not exist in this repo
 
-- A real camera and lidar source (ROS2 bag, vendor SDK or a dataset adapter) and the extrinsic and
-  intrinsic calibration for it.
-- Time synchronisation between the sensors; the simulator assumes none is needed.
-- Ego-motion compensation if the platform moves; the tracker assumes a static frame.
+- A live camera and lidar driver with calibration and time synchronisation (the pipeline reads recorded
+  bags).
+- An L4T base image for the Dockerfile that matches the JetPack release.
+- Accuracy and latency measurements on the device.

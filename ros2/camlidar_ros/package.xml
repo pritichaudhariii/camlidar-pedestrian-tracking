@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>camlidar_ros</name>
+  <version>0.1.0</version>
+  <description>Camera-lidar pedestrian tracking as composable ROS2 components.</description>
+  <maintainer email="pritichaudhari212@gmail.com">Priti Chaudhari</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>libopencv-dev</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -27,3 +27,14 @@ jobs:
         run: pytest
       - name: Replay regression gate
         run: camlidar replay --gate baselines/baseline.json
+
+  ros2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the ROS2 image (compiles the C++ components)
+        run: docker build -f ros2/Dockerfile -t camlidar-ros .
+      - name: Zero-copy check
+        run: docker run --rm camlidar-ros bash -c 'source /ws/install/setup.bash && ros2 run camlidar_ros zero_copy_bench'
+      - name: Bag-replay regression test
+        run: docker run --rm camlidar-ros /ws/ci_replay.sh --gate /ws/baselines/ros_replay.json

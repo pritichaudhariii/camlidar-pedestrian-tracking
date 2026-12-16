@@ -1,7 +1,7 @@
 # Design notes
 
 Every number here comes from `camlidar demo`, `camlidar replay`, `python scripts/sweep.py` or the tests.
-Data is simulated throughout (see the README).
+Sections 1 to 5 are about the simulated scenes; the last section is about ROS2 and nuScenes.
 
 ## 1. Fusion: how to pick a depth for a 2D box
 
@@ -92,3 +92,15 @@ returns drawn from a range-dependent Poisson density (about 15 returns at 20 m) 
 detector model is a distribution over misses, jitter and false positives, not a vision model. These
 choices make failure modes controllable and known; they also mean the numbers cannot be compared with
 published benchmarks.
+
+## ROS2 and nuScenes
+
+- **Composition for zero-copy.** The four C++ components share one process with intra-process
+  communication, so the 4.3 MB decoded image moves as a pointer. The cost: one crash takes all four down.
+- **Waiting for the sweep.** Callbacks of different topics run in no fixed order, so boxes are held until
+  a sweep at or after the image has arrived, and then fused with the latest sweep *before* it. This keeps
+  replays repeatable at the price of up to one lidar period of latency.
+- **Ego motion.** Each sweep and image carries its own sensor pose, so points go through the map frame.
+  Without it a car at 10 m/s moves 0.5 m between a sweep and an image 50 ms apart.
+- **CI without the dataset.** The regression bag is generated from the simulator. It exercises the C++
+  fusion, tracker and message plumbing, not the detector.
